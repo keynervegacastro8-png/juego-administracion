@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,78 +7,371 @@
 <title>Administrador en Acción - Misión SIG</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#edf2f7;color:#243447
+* {
+    box-sizing: border-box;
 }
-header{
- background:#12334b;color:white;
- text-align:center;padding:25px 15px
+
+html {
+    scroll-behavior: smooth;
 }
-header h1{margin:5px}
-header p{color:#c9e3ed}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.card{
- background:white;border-radius:15px;padding:25px;
- box-shadow:0 4px 15px #00000012;margin-bottom:20px
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #edf2f7;
+    color: #243447;
 }
-h2{color:#087e8b}
-button{
- border:0;border-radius:8px;padding:14px;
- margin:7px 0;cursor:pointer;font-size:15px;
- font-weight:bold;transition:.2s
+
+/* ENCABEZADO */
+
+header {
+    background: #12334b;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
 }
-button:hover{opacity:.85;transform:translateY(-2px)}
-.primary{background:#087e8b;color:white}
-.option{
- display:block;width:100%;background:#edf4f7;
- color:#243447;text-align:left;border:1px solid #d5e2e9
+
+header h1 {
+    margin: 5px 0;
+    font-size: clamp(23px, 4vw, 34px);
 }
-.option:disabled{cursor:default;opacity:.7}
-.info{
- background:#e5f5f5;padding:15px;
- border-radius:9px;margin:15px 0
+
+header p {
+    color: #c9e3ed;
+    font-size: 16px;
 }
-.stats{
- display:flex;justify-content:space-between;
- gap:10px;flex-wrap:wrap;background:#12334b;
- color:white;padding:15px;border-radius:10px;margin-bottom:20px
+
+/* CONTENEDOR */
+
+.container {
+    width: min(100% - 32px, 900px);
+    margin: 30px auto;
 }
-.progress{
- height:12px;background:#dce5eb;
- border-radius:20px;overflow:hidden;margin:15px 0
+
+/* TARJETAS */
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: 0 4px 15px #00000012;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
 }
-.bar{height:100%;background:#16a085;width:0%;transition:.3s}
-.feedback{
- padding:15px;border-radius:9px;margin-top:15px;
- display:none;line-height:1.5
+
+h2 {
+    color: #087e8b;
+    font-size: clamp(20px, 3vw, 27px);
 }
-.good{background:#d8f5e4;color:#17633a}
-.bad{background:#ffe5e5;color:#8d2727}
-.hidden{display:none}
-.difficulty{
- text-align:left;padding:18px;margin:12px 0;
- border:2px solid #e0e7ed;border-radius:12px;
- width:100%;background:white;color:#243447
+
+h3 {
+    font-size: clamp(17px, 2.5vw, 21px);
 }
-.difficulty strong{display:block;font-size:18px;margin-bottom:6px}
-.easy{border-left:6px solid #16a085}
-.medium{border-left:6px solid #e5a000}
-.hard{border-left:6px solid #d9534f}
-input{
- width:100%;padding:13px;margin-top:10px;
- border:1px solid #ccc;border-radius:8px;font-size:16px
+
+/* BOTONES */
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 14px 18px;
+    margin: 7px 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: .2s;
+    max-width: 100%;
+    min-height: 45px;
 }
-table{width:100%;border-collapse:collapse}
-th{background:#12334b;color:white;padding:11px}
-td{padding:11px;text-align:center;border-bottom:1px solid #ddd}
-tr:nth-child(even){background:#f3f7f9}
-footer{text-align:center;padding:20px;color:#687985}
-@media(max-width:600px){
- .card{padding:18px}
- header h1{font-size:23px}
- .stats{font-size:13px}
+
+button:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #16a085;
+    outline-offset: 3px;
+}
+
+.primary {
+    background: #087e8b;
+    color: white;
+    width: 100%;
+}
+
+/* OPCIONES */
+
+.option {
+    display: block;
+    width: 100%;
+    background: #edf4f7;
+    color: #243447;
+    text-align: left;
+    border: 1px solid #d5e2e9;
+    padding: 16px;
+    line-height: 1.5;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+/* DIFICULTADES */
+
+.difficulty {
+    text-align: left;
+    padding: 18px;
+    margin: 12px 0;
+    border: 2px solid #e0e7ed;
+    border-radius: 12px;
+    width: 100%;
+    background: white;
+    color: #243447;
+    line-height: 1.5;
+}
+
+.difficulty strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.easy {
+    border-left: 6px solid #16a085;
+}
+
+.medium {
+    border-left: 6px solid #e5a000;
+}
+
+.hard {
+    border-left: 6px solid #d9534f;
+}
+
+/* ESTADÍSTICAS */
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #12334b;
+    color: white;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* BARRA DE PROGRESO */
+
+.progress {
+    height: 12px;
+    background: #dce5eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.bar {
+    height: 100%;
+    background: #16a085;
+    width: 0%;
+    transition: .3s;
+}
+
+/* MENSAJES */
+
+.info {
+    background: #e5f5f5;
+    padding: 15px;
+    border-radius: 9px;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.feedback {
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 15px;
+    line-height: 1.6;
+    display: none;
+}
+
+.good {
+    background: #d8f5e4;
+    color: #17633a;
+}
+
+.bad {
+    background: #ffe5e5;
+    color: #8d2727;
+}
+
+/* CAMPO DE NOMBRE */
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* RANKING */
+
+#ranking {
+    width: 100%;
+}
+
+#ranking table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#ranking th {
+    background: #12334b;
+    color: white;
+    padding: 12px 8px;
+}
+
+#ranking td {
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+#ranking tr:nth-child(even) {
+    background: #f3f7f9;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #687985;
+    font-size: 13px;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+    .container {
+        width: calc(100% - 28px);
+        margin: 20px auto;
+    }
+
+    header {
+        padding: 24px 15px;
+    }
+
+    .stats {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .stats span {
+        flex: 1 1 120px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .container {
+        width: calc(100% - 20px);
+        margin: 14px auto;
+    }
+
+    .card {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    .stats {
+        padding: 12px 8px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .stats span {
+        flex: 1 1 40%;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px 12px;
+        font-size: 14px;
+        min-height: 48px;
+    }
+
+    .difficulty {
+        padding: 15px;
+    }
+
+    .option {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .info,
+    .feedback {
+        font-size: 14px;
+    }
+
+    #ranking {
+        overflow-x: auto;
+    }
+
+    #ranking table {
+        min-width: 350px;
+    }
+
+    #ranking th,
+    #ranking td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 15px 10px;
+    }
 }
 </style>
 </head>
@@ -85,140 +379,151 @@ footer{text-align:center;padding:20px;color:#687985}
 <body>
 
 <header>
-<h1>🏢 ADMINISTRADOR EN ACCIÓN</h1>
-<p>Misión: Sistemas Integrados de Gestión</p>
+    <h1>🏢 ADMINISTRADOR EN ACCIÓN</h1>
+    <p>Misión: Sistemas Integrados de Gestión</p>
 </header>
 
 <div class="container">
 
-<div class="stats">
- <span>⭐ Puntos: <b id="points">0</b></span>
- <span>📋 Misión: <b id="mission">Inicio</b></span>
- <span>🎯 <b id="levelName">Sin seleccionar</b></span>
-</div>
+    <div class="stats">
+        <span>⭐ Puntos: <b id="points">0</b></span>
+        <span>📋 Misión: <b id="mission">Inicio</b></span>
+        <span>🎯 <b id="levelName">Sin seleccionar</b></span>
+    </div>
 
-<div class="progress">
- <div class="bar" id="bar"></div>
-</div>
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
 
-<!-- INICIO -->
+    <!-- INICIO -->
 
-<section class="card" id="start">
+    <section class="card" id="start">
 
-<h2>¡Bienvenido, administrador!</h2>
+        <h2>¡Bienvenido, administrador!</h2>
 
-<p>
-Has sido contratado por <b>TecnoGestión S.A.S.</b>,
-una empresa que necesita mejorar su organización
-y sus procesos administrativos.
-</p>
+        <p>
+            Has sido contratado por <b>TecnoGestión S.A.S.</b>,
+            una empresa que necesita mejorar su organización
+            y sus procesos administrativos.
+        </p>
 
-<div class="info">
-<b>Tu objetivo:</b>
-<ul>
-<li>Organizar los procesos de la empresa.</li>
-<li>Comprender los Sistemas Integrados de Gestión.</li>
-<li>Seleccionar instrumentos técnicos.</li>
-<li>Resolver situaciones empresariales.</li>
-<li>Competir por el primer puesto del ranking.</li>
-</ul>
-</div>
+        <div class="info">
+            <b>Tu objetivo:</b>
+            <ul>
+                <li>Organizar los procesos de la empresa.</li>
+                <li>Comprender los Sistemas Integrados de Gestión.</li>
+                <li>Seleccionar instrumentos técnicos.</li>
+                <li>Resolver situaciones empresariales.</li>
+                <li>Competir por el primer puesto del ranking.</li>
+            </ul>
+        </div>
 
-<label for="playerName"><b>👤 Nombre del jugador:</b></label>
-<input id="playerName" type="text"
- placeholder="Escribe tu nombre..."
- maxlength="25">
+        <label for="playerName"><b>👤 Nombre del jugador:</b></label>
 
-<button class="primary" style="width:100%"
- onclick="showDifficulty()">
-🚀 Comenzar aventura
-</button>
+        <input
+            id="playerName"
+            type="text"
+            placeholder="Escribe tu nombre..."
+            maxlength="25"
+            autocomplete="name"
+        >
 
-</section>
+        <button class="primary" onclick="showDifficulty()">
+            🚀 Comenzar aventura
+        </button>
 
-<!-- DIFICULTAD -->
+    </section>
 
-<section class="card hidden" id="difficulty">
+    <!-- DIFICULTAD -->
 
-<h2>🎯 Selecciona tu dificultad</h2>
-<p>Elige el nivel con el que deseas administrar TecnoGestión.</p>
+    <section class="card hidden" id="difficulty">
 
-<button class="difficulty easy"
- onclick="selectDifficulty('basico')">
-<strong>🟢 BÁSICO</strong>
-Aprendiz administrativo
-<br><small>Conceptos fundamentales y preguntas sencillas.</small>
-<br><small>17 preguntas.</small>
-</button>
+        <h2>🎯 Selecciona tu dificultad</h2>
 
-<button class="difficulty medium"
- onclick="selectDifficulty('intermedio')">
-<strong>🟡 INTERMEDIO</strong>
-Administrador en formación
-<br><small>Análisis de situaciones y aplicación de conocimientos.</small>
-<br><small>27 preguntas.</small>
-</button>
+        <p>Elige el nivel con el que deseas administrar TecnoGestión.</p>
 
-<button class="difficulty hard"
- onclick="selectDifficulty('avanzado')">
-<strong>🔴 AVANZADO</strong>
-Director empresarial
-<br><small>Casos empresariales y toma de decisiones.</small>
-<br><small>37 preguntas.</small>
-</button>
+        <button class="difficulty easy" onclick="selectDifficulty('basico')">
+            <strong>🟢 BÁSICO</strong>
+            Aprendiz administrativo
+            <br>
+            <small>Conceptos fundamentales y preguntas sencillas.</small>
+            <br>
+            <small>17 preguntas.</small>
+        </button>
 
-</section>
+        <button class="difficulty medium" onclick="selectDifficulty('intermedio')">
+            <strong>🟡 INTERMEDIO</strong>
+            Administrador en formación
+            <br>
+            <small>Análisis de situaciones y aplicación de conocimientos.</small>
+            <br>
+            <small>27 preguntas.</small>
+        </button>
 
-<!-- JUEGO -->
+        <button class="difficulty hard" onclick="selectDifficulty('avanzado')">
+            <strong>🔴 AVANZADO</strong>
+            Director empresarial
+            <br>
+            <small>Casos empresariales y toma de decisiones.</small>
+            <br>
+            <small>37 preguntas.</small>
+        </button>
 
-<section class="card hidden" id="game">
+    </section>
 
-<h2 id="missionTitle"></h2>
-<p id="description"></p>
-<h3 id="question"></h3>
+    <!-- JUEGO -->
 
-<div id="options"></div>
+    <section class="card hidden" id="game">
 
-<div id="feedback" class="feedback"></div>
+        <h2 id="missionTitle"></h2>
 
-<button class="primary hidden" id="next"
- onclick="nextQuestion()">
-Continuar ➜
-</button>
+        <p id="description"></p>
 
-</section>
+        <h3 id="question"></h3>
 
-<!-- RESULTADOS -->
+        <div id="options"></div>
 
-<section class="card hidden" id="results">
+        <div id="feedback" class="feedback"></div>
 
-<h2>🏆 ¡Misión completada!</h2>
+        <button class="primary hidden" id="next" onclick="nextQuestion()">
+            Continuar ➜
+        </button>
 
-<h3 id="playerResult"></h3>
-<h3 id="finalPoints"></h3>
-<h2 id="grade"></h2>
-<p id="resultMessage"></p>
+    </section>
 
-<div class="info">
-<b>¡Tu resultado ha sido registrado!</b>
-<p>Consulta tu posición en la clasificación de jugadores.</p>
-</div>
+    <!-- RESULTADOS -->
 
-<h2>🏆 RANKING DE JUGADORES</h2>
+    <section class="card hidden" id="results">
 
-<div id="ranking"></div>
+        <h2>🏆 ¡Misión completada!</h2>
 
-<button class="primary" style="width:100%"
- onclick="location.reload()">
-🔄 Volver a jugar
-</button>
+        <h3 id="playerResult"></h3>
 
-</section>
+        <h3 id="finalPoints"></h3>
+
+        <h2 id="grade"></h2>
+
+        <p id="resultMessage"></p>
+
+        <div class="info">
+            <b>¡Tu resultado ha sido registrado!</b>
+            <p>Consulta tu posición en la clasificación de jugadores.</p>
+        </div>
+
+        <h2>🏆 RANKING DE JUGADORES</h2>
+
+        <div id="ranking"></div>
+
+        <button class="primary" onclick="location.reload()">
+            🔄 Volver a jugar
+        </button>
+
+    </section>
 
 </div>
 
 <footer>
-Juego educativo de Administración | TecnoGestión S.A.S.
+    Juego educativo de Administración | TecnoGestión S.A.S.
 </footer>
 
 <script>
@@ -434,7 +739,7 @@ advanced:[
 ];
 
 // =====================================
-// VARIABLES
+// VARIABLES DEL JUEGO
 // =====================================
 
 let playerName = "";
@@ -446,146 +751,161 @@ let answered = false;
 let totalQuestions = 0;
 
 const difficultyNames = {
- basico:"BÁSICO",
- intermedio:"INTERMEDIO",
- avanzado:"AVANZADO"
+    basico: "BÁSICO",
+    intermedio: "INTERMEDIO",
+    avanzado: "AVANZADO"
 };
 
-function getQuestions(index){
+// =====================================
+// OBTENER PREGUNTAS POR DIFICULTAD
+// =====================================
 
- const m = missions[index];
- let q = [...m.basic];
+function getQuestions(index) {
 
- if(difficulty==="intermedio" || difficulty==="avanzado"){
-  q=q.concat(m.intermediate);
- }
+    const mission = missions[index];
+    let questions = [...mission.basic];
 
- if(difficulty==="avanzado"){
-  q=q.concat(m.advanced);
- }
+    if (difficulty === "intermedio" || difficulty === "avanzado") {
+        questions = questions.concat(mission.intermediate);
+    }
 
- return q;
+    if (difficulty === "avanzado") {
+        questions = questions.concat(mission.advanced);
+    }
+
+    return questions;
 }
 
 // =====================================
 // REGISTRO DEL JUGADOR
 // =====================================
 
-function showDifficulty(){
+function showDifficulty() {
 
- const name=document.getElementById("playerName").value.trim();
+    const name = document.getElementById("playerName").value.trim();
 
- if(name.length<2){
-  alert("Por favor, escribe tu nombre para jugar.");
-  return;
- }
+    if (name.length < 2) {
+        alert("Por favor, escribe tu nombre para jugar.");
+        return;
+    }
 
- playerName=name;
+    playerName = name;
 
- document.getElementById("start").classList.add("hidden");
- document.getElementById("difficulty").classList.remove("hidden");
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("difficulty").classList.remove("hidden");
 }
 
 // =====================================
 // SELECCIONAR DIFICULTAD
 // =====================================
 
-function selectDifficulty(level){
+function selectDifficulty(level) {
 
- difficulty=level;
- missionIndex=0;
- questionIndex=0;
- points=0;
+    difficulty = level;
+    missionIndex = 0;
+    questionIndex = 0;
+    points = 0;
 
- totalQuestions=0;
+    totalQuestions = 0;
 
- for(let i=0;i<missions.length;i++){
-  totalQuestions+=getQuestions(i).length;
- }
+    for (let i = 0; i < missions.length; i++) {
+        totalQuestions += getQuestions(i).length;
+    }
 
- document.getElementById("levelName").textContent=difficultyNames[level];
- document.getElementById("points").textContent=0;
+    document.getElementById("levelName").textContent =
+        difficultyNames[level];
 
- document.getElementById("difficulty").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
+    document.getElementById("points").textContent = 0;
 
- showQuestion();
+    document.getElementById("difficulty").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+
+    showQuestion();
 }
 
 // =====================================
 // MOSTRAR PREGUNTAS
 // =====================================
 
-function showQuestion(){
+function showQuestion() {
 
- const mission=missions[missionIndex];
- const questions=getQuestions(missionIndex);
- const q=questions[questionIndex];
+    const mission = missions[missionIndex];
+    const questions = getQuestions(missionIndex);
+    const q = questions[questionIndex];
 
- answered=false;
+    answered = false;
 
- document.getElementById("mission").textContent=
- (missionIndex+1)+" / 5";
+    document.getElementById("mission").textContent =
+        (missionIndex + 1) + " / 5";
 
- document.getElementById("missionTitle").textContent=mission.title;
- document.getElementById("description").textContent=mission.description;
- document.getElementById("question").textContent=q[0];
+    document.getElementById("missionTitle").textContent =
+        mission.title;
 
- document.getElementById("feedback").style.display="none";
- document.getElementById("next").classList.add("hidden");
+    document.getElementById("description").textContent =
+        mission.description;
 
- const options=document.getElementById("options");
- options.innerHTML="";
+    document.getElementById("question").textContent = q[0];
 
- q[1].forEach((answer,index)=>{
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("next").classList.add("hidden");
 
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=answer;
-  btn.onclick=()=>checkAnswer(index);
+    const options = document.getElementById("options");
+    options.innerHTML = "";
 
-  options.appendChild(btn);
+    q[1].forEach((answer, index) => {
 
- });
+        const btn = document.createElement("button");
 
- updateProgress();
+        btn.className = "option";
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(index);
+
+        options.appendChild(btn);
+
+    });
+
+    updateProgress();
 }
 
 // =====================================
 // COMPROBAR RESPUESTAS
 // =====================================
 
-function checkAnswer(index){
+function checkAnswer(index) {
 
- if(answered)return;
- answered=true;
+    if (answered) return;
 
- const q=getQuestions(missionIndex)[questionIndex];
- const feedback=document.getElementById("feedback");
+    answered = true;
 
- if(index===q[2]){
+    const q = getQuestions(missionIndex)[questionIndex];
+    const feedback = document.getElementById("feedback");
 
-  points+=10;
+    if (index === q[2]) {
 
-  feedback.className="feedback good";
-  feedback.textContent="✅ ¡Excelente decisión! +10 puntos. "+q[3];
+        points += 10;
 
- }else{
+        feedback.className = "feedback good";
+        feedback.textContent =
+            "✅ ¡Excelente decisión! +10 puntos. " + q[3];
 
-  feedback.className="feedback bad";
-  feedback.textContent="❌ Respuesta incorrecta. La respuesta correcta era: "+
-  q[1][q[2]]+". "+q[3];
+    } else {
 
- }
+        feedback.className = "feedback bad";
+        feedback.textContent =
+            "❌ Respuesta incorrecta. La respuesta correcta era: " +
+            q[1][q[2]] + ". " + q[3];
 
- feedback.style.display="block";
+    }
 
- document.getElementById("points").textContent=points;
- document.getElementById("next").classList.remove("hidden");
+    feedback.style.display = "block";
 
- document.querySelectorAll(".option").forEach(btn=>{
-  btn.disabled=true;
- });
+    document.getElementById("points").textContent = points;
+
+    document.getElementById("next").classList.remove("hidden");
+
+    document.querySelectorAll(".option").forEach(btn => {
+        btn.disabled = true;
+    });
 
 }
 
@@ -593,72 +913,75 @@ function checkAnswer(index){
 // SIGUIENTE PREGUNTA
 // =====================================
 
-function nextQuestion(){
+function nextQuestion() {
 
- questionIndex++;
+    questionIndex++;
 
- if(questionIndex>=getQuestions(missionIndex).length){
-  missionIndex++;
-  questionIndex=0;
- }
+    if (questionIndex >= getQuestions(missionIndex).length) {
+        missionIndex++;
+        questionIndex = 0;
+    }
 
- if(missionIndex>=missions.length){
-  finishGame();
- }else{
-  showQuestion();
- }
-
-}
-
-// =====================================
-// PROGRESO
-// =====================================
-
-function updateProgress(){
-
- let completed=0;
-
- for(let i=0;i<missionIndex;i++){
-  completed+=getQuestions(i).length;
- }
-
- completed+=questionIndex;
-
- document.getElementById("bar").style.width=
- (completed/totalQuestions*100)+"%";
+    if (missionIndex >= missions.length) {
+        finishGame();
+    } else {
+        showQuestion();
+    }
 
 }
 
 // =====================================
-// GUARDAR RESULTADO
+// ACTUALIZAR PROGRESO
 // =====================================
 
-function saveRanking(){
+function updateProgress() {
 
- let scores=[];
+    let completed = 0;
 
- try{
-  scores=JSON.parse(localStorage.getItem("rankingSIG")||"[]");
-  if(!Array.isArray(scores))scores=[];
- }catch(e){
-  scores=[];
- }
+    for (let i = 0; i < missionIndex; i++) {
+        completed += getQuestions(i).length;
+    }
 
- scores.push({
-  name:playerName,
-  level:difficultyNames[difficulty],
-  points:points,
-  total:totalQuestions*10,
-  date:new Date().toLocaleDateString("es-CO"),
-  timestamp:Date.now()
- });
+    completed += questionIndex;
 
- scores.sort((a,b)=>b.points-a.points);
+    document.getElementById("bar").style.width =
+        (completed / totalQuestions * 100) + "%";
 
- localStorage.setItem(
-  "rankingSIG",
-  JSON.stringify(scores.slice(0,50))
- );
+}
+
+// =====================================
+// GUARDAR RESULTADO EN RANKING
+// =====================================
+
+function saveRanking() {
+
+    let scores = [];
+
+    try {
+        scores = JSON.parse(localStorage.getItem("rankingSIG") || "[]");
+
+        if (!Array.isArray(scores)) {
+            scores = [];
+        }
+    } catch (e) {
+        scores = [];
+    }
+
+    scores.push({
+        name: playerName,
+        level: difficultyNames[difficulty],
+        points: points,
+        total: totalQuestions * 10,
+        date: new Date().toLocaleDateString("es-CO"),
+        timestamp: Date.now()
+    });
+
+    scores.sort((a, b) => b.points - a.points);
+
+    localStorage.setItem(
+        "rankingSIG",
+        JSON.stringify(scores.slice(0, 50))
+    );
 
 }
 
@@ -666,82 +989,105 @@ function saveRanking(){
 // MOSTRAR RANKING
 // =====================================
 
-function showRanking(){
+function showRanking() {
 
- const container=document.getElementById("ranking");
- let scores=[];
+    const container = document.getElementById("ranking");
 
- try{
-  scores=JSON.parse(localStorage.getItem("rankingSIG")||"[]");
-  if(!Array.isArray(scores))scores=[];
- }catch(e){
-  scores=[];
- }
+    let scores = [];
 
- scores.sort((a,b)=>b.points-a.points);
+    try {
+        scores = JSON.parse(localStorage.getItem("rankingSIG") || "[]");
 
- container.innerHTML="";
+        if (!Array.isArray(scores)) {
+            scores = [];
+        }
+    } catch (e) {
+        scores = [];
+    }
 
- if(scores.length===0){
-  container.textContent="Todavía no hay jugadores registrados.";
-  return;
- }
+    scores.sort((a, b) => b.points - a.points);
 
- const podium=document.createElement("div");
- podium.style.textAlign="center";
- podium.style.padding="15px";
- podium.style.fontSize="18px";
+    container.innerHTML = "";
 
- const top=scores.slice(0,3);
- const medals=["🥇","🥈","🥉"];
+    if (scores.length === 0) {
+        container.textContent =
+            "Todavía no hay jugadores registrados.";
+        return;
+    }
 
- top.forEach((p,i)=>{
-  const line=document.createElement("p");
-  line.textContent=medals[i]+" "+p.name+" - "+p.points+" puntos";
-  podium.appendChild(line);
- });
+    // PODIO
 
- container.appendChild(podium);
+    const podium = document.createElement("div");
 
- const table=document.createElement("table");
- const head=document.createElement("tr");
+    podium.style.textAlign = "center";
+    podium.style.padding = "15px";
+    podium.style.fontSize = "18px";
 
- ["Posición","Jugador","Nivel","Puntos"].forEach(value=>{
-  const th=document.createElement("th");
-  th.textContent=value;
-  head.appendChild(th);
- });
+    const top = scores.slice(0, 3);
+    const medals = ["🥇", "🥈", "🥉"];
 
- table.appendChild(head);
+    top.forEach((player, index) => {
 
- scores.forEach((p,i)=>{
+        const line = document.createElement("p");
 
-  const row=document.createElement("tr");
+        line.textContent =
+            medals[index] + " " + player.name +
+            " - " + player.points + " puntos";
 
-  const values=[
-   i+1,
-   p.name,
-   p.level,
-   p.points+" / "+p.total
-  ];
+        podium.appendChild(line);
 
-  values.forEach(value=>{
-   const td=document.createElement("td");
-   td.textContent=value;
-   row.appendChild(td);
-  });
+    });
 
-  table.appendChild(row);
+    container.appendChild(podium);
 
- });
+    // TABLA
 
- container.appendChild(table);
+    const table = document.createElement("table");
+    const head = document.createElement("tr");
 
- const note=document.createElement("p");
- note.style.fontSize="12px";
- note.style.color="#687985";
- note.textContent="Se muestran los mejores 50 resultados guardados en este navegador.";
- container.appendChild(note);
+    ["Posición", "Jugador", "Nivel", "Puntos"].forEach(value => {
+
+        const th = document.createElement("th");
+        th.textContent = value;
+        head.appendChild(th);
+
+    });
+
+    table.appendChild(head);
+
+    scores.forEach((player, index) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            player.name,
+            player.level,
+            player.points + " / " + player.total
+        ];
+
+        values.forEach(value => {
+
+            const td = document.createElement("td");
+            td.textContent = value;
+            row.appendChild(td);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+    container.appendChild(table);
+
+    const note = document.createElement("p");
+
+    note.style.fontSize = "12px";
+    note.style.color = "#687985";
+    note.textContent =
+        "Se muestran los mejores 50 resultados guardados en este navegador.";
+
+    container.appendChild(note);
 
 }
 
@@ -749,47 +1095,65 @@ function showRanking(){
 // RESULTADOS FINALES
 // =====================================
 
-function finishGame(){
+function finishGame() {
 
- document.getElementById("game").classList.add("hidden");
- document.getElementById("results").classList.remove("hidden");
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("results").classList.remove("hidden");
 
- document.getElementById("bar").style.width="100%";
+    document.getElementById("bar").style.width = "100%";
 
- saveRanking();
+    saveRanking();
 
- const percentage=(points/(totalQuestions*10))*100;
+    const percentage = (points / (totalQuestions * 10)) * 100;
 
- document.getElementById("playerResult").textContent=
- "👤 Jugador: "+playerName;
+    document.getElementById("playerResult").textContent =
+        "👤 Jugador: " + playerName;
 
- document.getElementById("finalPoints").textContent=
- "⭐ Puntuación: "+points+" / "+(totalQuestions*10);
+    document.getElementById("finalPoints").textContent =
+        "⭐ Puntuación: " + points + " / " + (totalQuestions * 10);
 
- let grade,message;
+    let grade;
+    let message;
 
- if(percentage>=90){
-  grade="¡Administrador experto! 🏆";
-  message="Excelente trabajo. Demostraste un gran dominio de los conceptos.";
- }else if(percentage>=70){
-  grade="¡Buen trabajo! 🥇";
-  message="Tienes buenos conocimientos sobre administración y gestión.";
- }else if(percentage>=50){
-  grade="¡Vas por buen camino! 🥈";
-  message="Has aprendido conceptos importantes. Sigue practicando.";
- }else{
-  grade="¡Sigue aprendiendo! 📚";
-  message="Puedes volver a jugar para reforzar tus conocimientos.";
- }
+    if (percentage >= 90) {
 
- document.getElementById("grade").textContent=grade;
- document.getElementById("resultMessage").textContent=message;
- document.getElementById("mission").textContent="Finalizada";
+        grade = "¡Administrador experto! 🏆";
+        message =
+            "Excelente trabajo. Demostraste un gran dominio de los conceptos.";
 
- showRanking();
+    } else if (percentage >= 70) {
+
+        grade = "¡Buen trabajo! 🥇";
+        message =
+            "Tienes buenos conocimientos sobre administración y gestión.";
+
+    } else if (percentage >= 50) {
+
+        grade = "¡Vas por buen camino! 🥈";
+        message =
+            "Has aprendido conceptos importantes. Sigue practicando.";
+
+    } else {
+
+        grade = "¡Sigue aprendiendo! 📚";
+        message =
+            "Puedes volver a jugar para reforzar tus conocimientos.";
+
+    }
+
+    document.getElementById("grade").textContent = grade;
+    document.getElementById("resultMessage").textContent = message;
+    document.getElementById("mission").textContent = "Finalizada";
+
+    showRanking();
 
 }
 
 </script>
+
 </body>
 </html>
+
+
+
+
